@@ -64,3 +64,54 @@ exports.oneProduct = async (req,res)=>{
     })
   }
 }
+
+exports.updateProduct = async (req,res)=>{
+
+  try {
+    const {id} = req.params
+    const {productName, price,quantity,description}= req.body
+
+    const product = await productModel.findById(id)
+    if(!product){
+      return res.status(404).json({
+        message:"Product Not Found"
+      })
+    }
+    const data = {
+      productName,
+      price,
+      quantity,
+      description
+
+    }
+    const UpdateNewProduct = await productModel.findByIdAndUpdate(id,data, {new:true})
+
+    res.status(200).json({
+      message:"Update new product sucessfully",
+      data:UpdateNewProduct
+    })
+    
+  } catch (error) {
+    res.status(500).json({
+      message:"error.message"
+    })
+  }
+}
+
+exports.deleteProduct = async (req,res)=>{
+
+  try {
+    const {id} = req.params
+    const deleteOne = await productModel.findByIdAndDelete(id)
+
+   return res.status(200).json({
+    message:"one product sucessfully deleted",
+    data:deleteOne
+   })
+  } catch (error) {
+    res.status(500).json({
+      message:"internal server error",
+      error:error.message
+    })
+  }
+}
